@@ -23,9 +23,9 @@ wmic diskdrive get Manufacturer, Model, SerialNumber, Size | tr -d '\000' | tr -
 echo "mac bilgisi:" | tr -d '\000' | tr -d '\r' >> report.log
 getmac >> report.log
 
-read -s -p "Parola: " PAROLA
+read -r -s -p "Parola giriniz: " PAROLA
 echo ""
 
-gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase "$PAROLA" -o report.log.gpg report.log
+gpg --batch --yes --pinentry-mode loopback --symmetric --cipher-algo AES256 --passphrase-fd 0 --output report.log.gpg report.log <<< "$PAROLA"
 
 rm report.log
