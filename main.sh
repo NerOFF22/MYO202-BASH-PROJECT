@@ -8,17 +8,19 @@
 date '+%Y-%m-%dT%H:%M:%S' > report.log
 
 echo "islemci:" >> report.log
-wmic cpu get name | tr -d '\000' | tr -d '\r' >> report.log
+wmic cpu get Manufacturer, Name | tr -d '\000' | tr -d '\r' >> report.log
 
 echo "ram:" >> report.log
-wmic memorychip get capacity | tr -d '\000' | tr -d '\r' >> report.log
+wmic memorychip get Manufacturer, PartNumber, SerialNumber, Capacity | tr -d '\000' | tr -d '\r' >> report.log
 
 echo "anakart:" >> report.log
-wmic baseboard get Manufacturer, Product | tr -d '\000' | tr -d '\r' >> report.log
+wmic baseboard get Manufacturer, Product, SerialNumber | tr -d '\000' | tr -d '\r' >> report.log
+wmic csproduct get UUID | tr -d '\000' | tr -d '\r' >> report.log
 
-wmic csproduct get uuid | tr -d '\000' | tr -d '\r' >> report.log
+echo "disk:" >> report.log
+wmic diskdrive get Manufacturer, Model, SerialNumber, Size | tr -d '\000' | tr -d '\r' >> report.log
 
-echo "mac bilgisi:" >> report.log
+echo "mac bilgisi:" | tr -d '\000' | tr -d '\r' >> report.log
 getmac >> report.log
 
 read -s -p "Parola: " PAROLA
